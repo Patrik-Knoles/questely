@@ -1,0 +1,15 @@
+# Django API (Gunicorn) on 127.0.0.1:8010, private to the server.
+# Install: cp deploy/questely-api.service /etc/systemd/system/ && systemctl enable --now questely-api
+[Unit]
+Description=Questely API (Django/Gunicorn)
+After=network.target mysql.service
+
+[Service]
+User=questely
+Group=questely
+WorkingDirectory=/home/questely/htdocs/questely.com/backend
+ExecStart=/home/questely/htdocs/questely.com/backend/venv/bin/gunicorn config.wsgi --bind 127.0.0.1:8010 --workers 2 --timeout 60
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

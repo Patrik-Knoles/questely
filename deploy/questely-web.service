@@ -1,0 +1,16 @@
+# Next.js site on 127.0.0.1:3010. CloudPanel's questely.com vhost proxies to this port.
+# Node comes from the site user's nvm, which CloudPanel installs when it creates a Node.js site.
+[Unit]
+Description=Questely web (Next.js)
+After=network.target questely-api.service
+
+[Service]
+User=questely
+Group=questely
+WorkingDirectory=/home/questely/htdocs/questely.com/frontend
+Environment=NODE_ENV=production
+ExecStart=/bin/bash -c 'source /home/questely/.nvm/nvm.sh && exec npx next start -p 3010 -H 127.0.0.1'
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

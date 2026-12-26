@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRightIcon } from "@/components/animate-ui/icons/arrow-right";
 import { AnimateIcon } from "@/components/animate-ui/icons/icon";
 import SocialLinks from "@/components/SocialLinks";
+import HumanCheck, { humanFields } from "@/components/HumanCheck";
 import { gooeyToast } from "goey-toast";
 
 type FormState = {
@@ -35,6 +36,7 @@ function validate(data: FormState): FormErrors {
 export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [checkKey, setCheckKey] = useState(0); // bump to get a fresh single-use Turnstile token
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -55,15 +57,23 @@ export default function ContactForm() {
       return;
     }
 
+    const human = humanFields(data);
+    if (!human.turnstile_token) {
+      gooeyToast.error("Check the form", { description: "Please confirm you're human first." });
+      return;
+    }
+
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, ...human }),
       });
       if (!res.ok) {
+        const detail = (await res.json().catch(() => ({}))).detail;
         throw new Error(
+          typeof detail === "string" ? detail :
           res.status === 429
             ? "Too many messages. Please try again in a little while."
             : res.status === 400
@@ -83,6 +93,8 @@ export default function ContactForm() {
           ? "We couldn't reach the server. Email no-reply@questely.com instead."
           : (err as Error).message,
       });
+    } finally {
+      setCheckKey((k) => k + 1);
     }
   }
 
@@ -124,6 +136,7 @@ export default function ContactForm() {
               <Textarea id="message" name="message" placeholder="Tell us about the project…" rows={5} aria-invalid={!!errors.message} />
               {errors.message && <p className="text-xs text-destructive">{errors.message}</p>}
             </div>
+            <HumanCheck key={checkKey} />
             <AnimateIcon animateOnHover>
               <Button
                 type="submit"

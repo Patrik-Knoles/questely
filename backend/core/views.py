@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
 from . import emails
+from .human import verify_human
 
 log = logging.getLogger(__name__)
 
@@ -39,6 +40,7 @@ class ContactThrottle(AnonRateThrottle):
 @throttle_classes([ContactThrottle])
 def contact(request):
     """POST /api/contact/ → email the studio, then auto-reply to the sender."""
+    verify_human(request)
     s = ContactSerializer(data=request.data)
     s.is_valid(raise_exception=True)
     d = s.validated_data

@@ -166,3 +166,7 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "3600"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     CSRF_TRUSTED_ORIGINS = [f"https://{h}" for h in ALLOWED_HOSTS if h not in ("localhost", "127.0.0.1")]
+
+# Cloudflare Turnstile (bot check on the contact and booking forms). Dev falls back to
+# Cloudflare's always-pass test secret; production must set the real one or every form fails.
+TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY") or ("1x0000000000000000000000000000000AA" if DEBUG else "")

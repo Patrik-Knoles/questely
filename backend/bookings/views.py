@@ -5,6 +5,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
+from core.human import verify_human
+
 from . import google_calendar
 from .availability import DURATION, TZ, free_slots
 from .models import Booking
@@ -48,6 +50,7 @@ class BookingCreateView(APIView):
     throttle_classes = [BookingThrottle]
 
     def post(self, request):
+        verify_human(request)
         serializer = BookingRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data

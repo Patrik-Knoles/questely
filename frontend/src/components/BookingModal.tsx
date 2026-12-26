@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ArrowLeft, CalendarCheck, CalendarDays, ChevronLeft, ChevronRight, Clock, Globe, Loader2, Video, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import HumanCheck, { humanFields } from "@/components/HumanCheck";
 
 /* Booking pop-up, after Calendly's flow: pick a day and time, enter details
  * (plus guests), confirmation. Opens over the current page from any link to
@@ -71,6 +72,7 @@ function Booking() {
   const [formError, setFormError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [showGuests, setShowGuests] = useState(false);
+  const [checkKey, setCheckKey] = useState(0); // bump to get a fresh single-use Turnstile token
 
   // Scroll lock + Esc while open.
   useEffect(() => {
@@ -131,6 +133,8 @@ function Booking() {
     if (guests.length > 10) return setFormError("You can add up to 10 guests.");
     const bad = guests.find((g) => !/^\S+@\S+\.\S+$/.test(g));
     if (bad) return setFormError(`“${bad}” isn’t a valid email address.`);
+    const human = humanFields(f);
+    if (!human.turnstile_token) return setFormError("Please confirm you’re human first.");
 
     setSubmitting(true);
     setFormError(null);
@@ -138,7 +142,7 @@ function Booking() {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: f.get("name"), email: f.get("email"), guests, notes: f.get("notes"), start: slot, timezone: tz }),
+        body: JSON.stringify({ name: f.get("name"), email: f.get("email"), guests, notes: f.get("notes"), start: slot, timezone: tz, ...human }),
       });
       if (res.status === 201) {
         setResult(await res.json());
@@ -152,12 +156,14 @@ function Booking() {
       } else if (res.status === 429) {
         setFormError("Too many booking attempts. Please try again later.");
       } else {
-        setFormError("Please check your details and try again.");
+        const detail = (await res.json().catch(() => ({}))).detail;
+        setFormError(typeof detail === "string" ? detail : "Please check your details and try again.");
       }
     } catch {
       setFormError("We couldn’t reach the booking service. Please try again.");
     } finally {
       setSubmitting(false);
+      setCheckKey((k) => k + 1);
     }
   }
 
@@ -222,6 +228,7 @@ function Booking() {
           {step === "pick" && (
             <>
               <h3 className="text-xl font-bold text-forest-black">Select a date &amp; time</h3>
+              <div className="mt-5"><HumanCheck key={checkKey} /></div>
               {formError && <p className="mt-3 rounded-lg bg-mint/70 px-3 py-2 text-sm text-forest">{formError}</p>}
               <div className="mt-5 flex flex-col gap-6 lg:flex-row">
                 {/* Month calendar */}
