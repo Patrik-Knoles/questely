@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/c/Users/Admin/.claude/skills/gstack/browse/dist/browse console *)",
+      "Bash(/c/Users/Admin/.claude/skills/gstack/browse/dist/browse js *)",
+      "Bash(/c/Users/Admin/.claude/skills/gstack/browse/dist/browse js ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/ --max-time 8)",
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -Confirm:$false -ErrorAction SilentlyContinue)",
+      "PowerShell(\"cleared\")",
+      "Bash(/c/Users/Admin/.claude/skills/gstack/browse/dist/browse click *)",
+      "Bash(/c/Users/Admin/.claude/skills/gstack/browse/dist/browse restart *)",
+      "Bash(./venv/Scripts/python.exe manage.py makemigrations case_studies)",
+      "Bash(cd \"/c/Users/Admin/Desktop/QUESTE STUDIO LIMITED/QUESTE STUDIO/backend\" && rm -f db.sqlite3 && ./venv/Scripts/python.exe manage.py migrate 2>&1 | tail -20)",
+      "Bash(mkdir -p \"/c/Users/Admin/Desktop/QUESTE STUDIO LIMITED/QUESTE STUDIO/frontend/src/app/work/[slug]\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Admin\\Desktop\\QUESTE STUDIO LIMITED\\QUESTE STUDIO\\frontend\\src\\app\\work"
+    ]
+  }
+}

@@ -1,0 +1,843 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Brand tokens — sourced from BRANDING/Brand Guidelines.html and DESIGN.md.
+   Do not hand-pick colors outside this palette; DESIGN.md is the source of truth. */
+:root {
+  --font-satoshi: "Satoshi";
+  --color-forest: #04342c;
+  --color-forest-black: #06231d;
+  --color-onyx: #101216;
+  --color-charcoal: #2f2c25;
+  --color-jade: #128561;
+  --color-stone: #f1ece1;
+  --color-white: #ffffff;
+  --color-mint: #daf9f2;
+  --color-frost: #d6eef8;
+  --color-border: rgba(4, 52, 44, 0.12);
+  /* Onyx-panel code text — Brand Guidelines: "keywords glow mint #5DCAA5,
+     plain output rests in ice mist #DAF0F9 dimmed to 60%." */
+  --color-code-text: #daf0f9;
+  --color-code-accent: #5dcaa5;
+
+  /* Typography: hero/section headlines Plus Jakarta Sans, body + secondary
+     text Inter — the JetBrains Mono technical accent has been retired as a
+     designed element (was: section labels, prices, spec panels). */
+  --font-display: var(--font-plus-jakarta), sans-serif;
+  --font-body: var(--font-inter), var(--font-satoshi), sans-serif;
+  --color-muted-taupe: #5f5b52;
+
+  /* PillarShowcase demo-UI palette — macOS window chrome + code syntax
+     highlighting sub-palette. Mockup-only colors, not part of the core
+     brand palette above, kept as tokens so they're not hand-picked hex
+     scattered through the component. */
+  --color-mac-red: #ff5f57;
+  --color-mac-yellow: #febc2e;
+  --color-mac-green: #28c840;
+  --color-taupe-light: #8b8778;
+  --color-syntax-linenum: #4a515c;
+  --color-syntax-muted: #8b949e;
+  --color-syntax-string: #9fe1cb;
+  --color-syntax-number: #a5d6ff;
+  --color-syntax-type: #7ee0bc;
+  --color-syntax-comment: #5c6470;
+  --color-syntax-label: #6f7681;
+  --color-syntax-caption: #9fc9bb;
+
+  /* shadcn/ui semantic tokens — mapped onto the brand palette above rather
+     than shadcn's default neutral grays, so generated components pick up
+     Questely's own colors instead of a foreign theme. */
+  --radius: 0.625rem;
+  --background: var(--color-white);
+  --foreground: var(--color-charcoal);
+  --card: var(--color-white);
+  --card-foreground: var(--color-charcoal);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-charcoal);
+  --primary: var(--color-jade);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-stone);
+  --secondary-foreground: var(--color-forest-black);
+  --muted: var(--color-stone);
+  --muted-foreground: var(--color-muted-taupe);
+  --accent: var(--color-mint);
+  --accent-foreground: var(--color-forest-black);
+  --destructive: #c0392b;
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-border);
+  --input: var(--color-border);
+  --ring: var(--color-jade);
+  --chart-1: var(--color-jade);
+  --chart-2: var(--color-forest);
+  --chart-3: var(--color-mint);
+  --chart-4: var(--color-frost);
+  --chart-5: var(--color-muted-taupe);
+  --sidebar: var(--color-onyx);
+  --sidebar-foreground: var(--color-frost);
+  --sidebar-primary: var(--color-jade);
+  --sidebar-primary-foreground: var(--color-white);
+  --sidebar-accent: var(--color-forest-black);
+  --sidebar-accent-foreground: var(--color-frost);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: var(--color-jade);
+  --chart-background: oklch(1 0 0);
+  --chart-foreground: oklch(0.145 0.004 285);
+  --chart-foreground-muted: oklch(0.55 0.014 260);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: oklch(0.4 0.1828 274.34);
+  --chart-grid: oklch(0.9 0 0);
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: oklch(0.21 0.006 285 / 0.8);
+  --chart-tooltip-foreground: oklch(0.985 0 0);
+  --chart-tooltip-muted: oklch(0.65 0.01 260);
+  --chart-marker-background: oklch(0.97 0.005 260);
+  --chart-marker-border: oklch(0.85 0.01 260);
+  --chart-marker-foreground: oklch(0.3 0.01 260);
+  --chart-label: oklch(0.45 0.01 260);
+  --chart-scale-01: oklch(0.98 0.003 106);
+  --chart-scale-02: oklch(0.92 0.008 106);
+  --chart-scale-03: oklch(0.82 0.015 106);
+  --chart-scale-04: oklch(0.68 0.02 106);
+  --chart-scale-05: oklch(0.55 0.025 106);
+  --chart-scale-pattern-color: oklch(0.96 0.005 106);
+}
+
+/* Dark surfaces reuse the same onyx/forest-black treatment Footer and dark
+   sections already use elsewhere on the site — not a separate dark theme. */
+.dark {
+  --background: var(--color-onyx);
+  --foreground: var(--color-frost);
+  --card: var(--color-forest-black);
+  --card-foreground: var(--color-frost);
+  --popover: var(--color-forest-black);
+  --popover-foreground: var(--color-frost);
+  --primary: var(--color-jade);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-forest-black);
+  --secondary-foreground: var(--color-frost);
+  --muted: var(--color-forest-black);
+  --muted-foreground: rgba(214, 238, 248, 0.6);
+  --accent: var(--color-forest);
+  --accent-foreground: var(--color-mint);
+  --destructive: #e05d4c;
+  --destructive-foreground: var(--color-white);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: var(--color-jade);
+  --chart-1: oklch(1 0 none);
+  --chart-2: oklch(0.73 0 none);
+  --chart-3: oklch(0.51 0 none);
+  --chart-4: oklch(0.39 0 none);
+  --chart-5: oklch(0.32 0 none);
+  --chart-background: oklch(0.145 0 0);
+  --chart-foreground: oklch(0.45 0 0);
+  --chart-foreground-muted: oklch(0.65 0.01 260);
+  --chart-crosshair: oklch(0.45 0 0);
+  --chart-grid: oklch(0.25 0 0);
+  --chart-brush-border: var(--chart-grid);
+  --chart-marker-background: oklch(0.25 0.01 260);
+  --chart-marker-border: oklch(0.4 0.01 260);
+  --chart-marker-foreground: oklch(0.9 0 0);
+  --chart-label: oklch(0.75 0.01 260);
+  --chart-scale-01: oklch(0.28 0.03 270);
+  --chart-scale-02: oklch(0.38 0.04 270);
+  --chart-scale-03: oklch(0.48 0.05 270);
+  --chart-scale-04: oklch(0.58 0.06 270);
+  --chart-scale-05: oklch(0.68 0.07 270);
+  --chart-scale-pattern-color: oklch(0.145 0 0);
+}
+
+@theme inline {
+  --color-forest: var(--color-forest);
+  --color-forest-black: var(--color-forest-black);
+  --color-onyx: var(--color-onyx);
+  --color-charcoal: var(--color-charcoal);
+  --color-jade: var(--color-jade);
+  --color-stone: var(--color-stone);
+  --color-white: var(--color-white);
+  --color-mint: var(--color-mint);
+  --color-frost: var(--color-frost);
+  --color-border: var(--color-border);
+  --color-code-text: var(--color-code-text);
+  --color-code-accent: var(--color-code-accent);
+  --color-muted-taupe: var(--color-muted-taupe);
+  --color-mac-red: var(--color-mac-red);
+  --color-mac-yellow: var(--color-mac-yellow);
+  --color-mac-green: var(--color-mac-green);
+  --color-taupe-light: var(--color-taupe-light);
+  --color-syntax-linenum: var(--color-syntax-linenum);
+  --color-syntax-muted: var(--color-syntax-muted);
+  --color-syntax-string: var(--color-syntax-string);
+  --color-syntax-number: var(--color-syntax-number);
+  --color-syntax-type: var(--color-syntax-type);
+  --color-syntax-comment: var(--color-syntax-comment);
+  --color-syntax-label: var(--color-syntax-label);
+  --color-syntax-caption: var(--color-syntax-caption);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-chart-scale-pattern-color: var(----chart-scale-pattern-color);
+  --color-chart-scale-05: var(----chart-scale-05);
+  --color-chart-scale-04: var(----chart-scale-04);
+  --color-chart-scale-03: var(----chart-scale-03);
+  --color-chart-scale-02: var(----chart-scale-02);
+  --color-chart-scale-01: var(----chart-scale-01);
+  --color-chart-label: var(----chart-label);
+  --color-chart-marker-foreground: var(----chart-marker-foreground);
+  --color-chart-marker-border: var(----chart-marker-border);
+  --color-chart-marker-background: var(----chart-marker-background);
+  --color-chart-tooltip-muted: var(----chart-tooltip-muted);
+  --color-chart-tooltip-foreground: var(----chart-tooltip-foreground);
+  --color-chart-tooltip-background: var(----chart-tooltip-background);
+  --chart-brush-border: var(----chart-brush-border);
+  --color-chart-grid: var(----chart-grid);
+  --color-chart-crosshair: var(----chart-crosshair);
+  --chart-line-secondary: var(----chart-line-secondary);
+  --chart-line-primary: var(----chart-line-primary);
+  --color-chart-foreground-muted: var(----chart-foreground-muted);
+  --color-chart-foreground: var(----chart-foreground);
+  --color-chart-background: var(----chart-background);
+}
+
+/* @layer base so Tailwind utility classes (in @layer utilities) can always
+   override these — unlayered CSS beats layered CSS regardless of
+   specificity, which silently broke `text-white` on dark-background
+   headings (h2 stayed forest-green, unreadable on forest-black). */
+@layer base {
+  html {
+    /* Belt-and-braces: AskCloud's drifting chips are positioned/translated
+       past the viewport edge by design, clipped by their own section's
+       overflow-hidden — but transform + absolute positioning on animated
+       children is a known spot for that containment to leak in some
+       browsers. This guarantees no page-level horizontal scrollbar can
+       appear regardless of which element is the culprit. */
+    overflow-x: hidden;
+  }
+
+  body {
+    /* White — every page's first section varies (onyx hero, white AskCloud,
+       etc), so onyx here leaked as a visible black band above whichever
+       section happened to be white. Only the footer should ever be
+       non-white; every section sets its own explicit bg regardless. */
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    /* No overflow-x here: html's overflow-x: hidden already propagates to
+       the viewport. Repeating it on body would make body itself a
+       scrolling box, which breaks the footer's `position: sticky; top:
+       100vh` reveal (sticky then resolves against body's box, not the
+       real viewport). */
+  }
+
+  /* Hero headline — Plus Jakarta Sans 800, deep forest. */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-forest);
+  }
+
+  /* Section headline — Plus Jakarta Sans 700, forest black. */
+  h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-forest-black);
+  }
+}
+
+/* 1px jade rule + uppercase index label — DESIGN.md's section-divider
+   pattern, used instead of decorative dividers/gradients. Plain body font
+   now (was JetBrains Mono — the technical-accent role has been retired). */
+.section-index {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--color-jade);
+  white-space: nowrap; /* label stays one line; the rule absorbs the squeeze */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-index .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-jade);
+  opacity: 0.4;
+  max-width: 120px;
+}
+
+/* Skeleton shimmer (loading.tsx) + icon pulse (root loading.tsx). */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-stone) 25%, #e5ded0 37%, var(--color-stone) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+
+@keyframes icon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.94); }
+}
+
+.icon-pulse {
+  animation: icon-pulse 1.1s ease-in-out infinite;
+}
+
+/* Accent flash on DecryptText's character lock-in. */
+@keyframes decrypt-flash {
+  0% {
+    color: var(--color-jade);
+    text-shadow: 0 0 18px rgba(18, 133, 97, 0.5);
+  }
+  100% {
+    color: var(--color-forest-black);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+/* Slow blink for eyebrow-tag status dots (e.g. About Questely capsule). */
+@keyframes dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.dot-blink {
+  animation: dot-blink 2.5s ease-in-out infinite;
+}
+
+/* Icon marquee row drift (IconMarquee) — plain CSS keyframes so the
+   browser runs it on the compositor thread. Each row holds 4 copies of its
+   icons; -50% moves exactly two copies, so the loop is seamless. */
+@keyframes icon-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.icon-marquee-left,
+.icon-marquee-right {
+  will-change: transform;
+  animation: icon-marquee-left 45s linear infinite;
+}
+.icon-marquee-right {
+  animation-direction: reverse;
+  animation-duration: 55s;
+}
+/* Frosted-glass edges: backdrop blur fading out toward the centre. */
+.icon-marquee-glass {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 22%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-marquee-left,
+  .icon-marquee-right {
+    animation: none;
+  }
+}
+/* CommunityOrbit entrance, CSS so it plays from first paint (no waiting
+   for hydration): rings draw in (path has pathLength=1), chips pop, then
+   stats / headline / tags rise. Delays are set inline per element. */
+@keyframes orbit-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes orbit-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes orbit-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.orbit-draw {
+  stroke-dasharray: 1;
+  animation: orbit-draw 1.2s ease-in-out both;
+}
+.orbit-pop {
+  animation: orbit-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.orbit-rise {
+  animation: orbit-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-draw,
+  .orbit-pop,
+  .orbit-rise {
+    animation: none;
+  }
+}
+
+/* CommunityOrbit (builders-community-hero): each ring's chips drift along
+   their arc: the arm rotates about the ring centre, the chip counter-
+   rotates so it stays level. Inner ring runs the opposite way. */
+@keyframes orbit-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+@keyframes orbit-sway-upright {
+  from { transform: rotate(3deg); }
+  to { transform: rotate(-3deg); }
+}
+.orbit-arm {
+  animation: orbit-sway 8s ease-in-out infinite alternate;
+}
+.orbit-upright {
+  animation: orbit-sway-upright 8s ease-in-out infinite alternate;
+}
+.orbit-arm.orbit-inner,
+.orbit-upright.orbit-inner {
+  animation-duration: 6.5s;
+  animation-direction: alternate-reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-arm,
+  .orbit-upright {
+    animation: none;
+  }
+}
+/* How We Work panels (ProcessDiagram) — every panel starts white; a
+   diagonal forest-black fill sweeps in from the panel's own center on
+   hover (a zero-width clip-path polygon on the anti-diagonal expands to
+   two opposite corners) at the reference's original 0.62s pace. Text and
+   the arrow start recoloring at the exact same instant the wipe starts
+   (0s delay, unlike the reference's 80ms hold-off) — but they run over
+   the *same* ~0.6s span as the wipe rather than a fast 0.12s, so a card
+   caught mid-hover never shows already-recolored text sitting on a
+   background the fill hasn't reached yet (white-on-white, unreadable). */
+.hww-panels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.hww-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 32px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-white);
+  cursor: pointer;
+}
+
+.hww-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-forest-black);
+  clip-path: polygon(100% 0, 100% 0, 0 100%, 0 100%);
+  transition: clip-path 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hww-panel:hover::before,
+.hww-panel:focus-visible::before {
+  clip-path: polygon(0 0, 200% 0, 0 200%, 0 0);
+}
+
+.hww-panel-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hww-num {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--color-jade);
+}
+
+.hww-h3 {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-forest-black);
+}
+
+.hww-foot {
+  margin-top: auto;
+}
+
+.hww-foot p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-charcoal);
+  opacity: 0.7;
+}
+
+.hww-tag {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-jade);
+}
+
+.hww-num,
+.hww-tag,
+.hww-h3,
+.hww-foot p {
+  transition: color 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.hww-panel:hover .hww-num,
+.hww-panel:hover .hww-tag {
+  color: #5dcaa5;
+}
+.hww-panel:hover .hww-h3 {
+  color: #fff;
+}
+.hww-panel:hover .hww-foot p {
+  color: var(--color-mint);
+  opacity: 1;
+}
+
+.hww-arrow {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition:
+    border-color 0.62s cubic-bezier(0.65, 0, 0.35, 1),
+    background 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hww-arrow svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-forest-black);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+    stroke 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hww-arrow svg.hww-arrow-in {
+  transform: translate(-120%, 120%);
+}
+.hww-panel:hover .hww-arrow svg.hww-arrow-out {
+  transform: translate(120%, -120%);
+}
+.hww-panel:hover .hww-arrow svg.hww-arrow-in {
+  transform: translate(0, 0);
+}
+.hww-panel:hover .hww-arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.hww-panel:hover .hww-arrow svg {
+  stroke: #fff;
+}
+
+@media (max-width: 1080px) {
+  .hww-panels {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hww-panel {
+    min-height: 260px;
+  }
+  .hww-h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hww-panels {
+    grid-template-columns: 1fr;
+  }
+  .hww-panel {
+    min-height: 220px;
+    padding: 26px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hww-panel::before,
+  .hww-arrow svg,
+  .hww-num,
+  .hww-tag,
+  .hww-h3,
+  .hww-foot p,
+  .hww-arrow {
+    transition: none;
+  }
+}
+
+/* Radial fade on the oversized keyboard grid (FeatureShowcase) — crops it
+   into a soft-edged "zoomed in" illusion instead of a hard rectangle, at
+   every screen size (the grid is a fixed % of its parent, so this scales
+   continuously with it — no breakpoint needed). */
+@utility kb-mask {
+  -webkit-mask-image: radial-gradient(ellipse 60% 66% at 50% 52%, #000 40%, transparent 88%);
+  mask-image: radial-gradient(ellipse 60% 66% at 50% 52%, #000 40%, transparent 88%);
+  /* Below lg the grid shows uncropped, so the lit keycaps sit nearer the
+     edge — widen the clear area so they aren't faded out. */
+  @media (max-width: 1023px) {
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 52%, #000 55%, transparent 95%);
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 52%, #000 55%, transparent 95%);
+  }
+}
+
+/* Thin scrollbar for the build-brief preview panel. */
+.brief-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.brief-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.brief-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* AskCloud (mid-page "requests" section, replaces the old on-page pricing
+   preview — pricing itself still lives at /pricing). */
+.ask-veil {
+  backdrop-filter: blur(72px) saturate(1.06);
+  -webkit-backdrop-filter: blur(72px) saturate(1.06);
+  background: rgba(252, 254, 253, 0.88);
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 46%, transparent 84%);
+  mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 46%, transparent 84%);
+}
+
+@keyframes ask-chip-slide {
+  to { transform: translateX(calc(-100vw - 100%)); }
+}
+
+.ask-chip {
+  animation: ask-chip-slide var(--ask-chip-dur, 40s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-chip {
+    animation: none;
+    left: auto;
+    right: 6%;
+  }
+}
+
+/* AskCloud phrase rotator — outgoing and incoming phrases overlap (both
+   run at once), not a sequential fade-out-then-fade-in. */
+@keyframes ask-phrase-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes ask-phrase-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ask-phrase-out {
+  animation: ask-phrase-out 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ask-phrase-in {
+  animation: ask-phrase-in 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-phrase-out,
+  .ask-phrase-in {
+    animation: none;
+  }
+}
+
+/* TrustedBy logo marquee — infinite horizontal scroll, faded at both edges. */
+.trusted-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes trusted-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.trusted-track {
+  animation: trusted-scroll 32s linear infinite;
+}
+
+.trusted-marquee:hover .trusted-track {
+  animation-play-state: paused;
+}
+
+/* Shorter strips (PainPointMarquee) need a faster loop than the long
+   logo strip, same translateX(-50%) mechanics. */
+.trusted-track.pain-track {
+  animation-duration: 16s;
+}
+
+.trusted-track.pain-track-reverse {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trusted-track {
+    animation: none;
+  }
+}
+
+/* Hides the native scrollbar on a scroll-snap track (WorksShowcase) while
+   keeping it scrollable/draggable — the visible nav is the dot/arrow row. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page loader (PageLoader.tsx): no scrolling while it is up. Pure CSS so it
+   holds from the first server-rendered paint, before any JS runs. */
+html:has(#page-loader:not([data-fading])) {
+  overflow: hidden;
+}
+
+/* Thin rail scrollbar (FAQ card): 4px jade thumb on a pale track, no arrow
+   buttons. Webkit pseudo-elements only; setting the standard scrollbar-*
+   properties would make Chrome ignore these and draw its default arrows. */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 999px;
+  margin-block: 12px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-jade);
+  border-radius: 999px;
+}
+.thin-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* FadeIn entrance — pure CSS so content is never gated behind JS/hydration
+   succeeding (see FadeIn.tsx). `both` fill-mode holds the from-state until
+   the animation starts (covers the delay) and the to-state after it ends. */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.32s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    animation: none;
+  }
+}
+
+/* GlobalReachCard — dot-grid backdrop, faded at the edges. */
+.reach-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 55%, transparent 90%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 55%, transparent 90%);
+}
+
+/* Navbar link underline-grow on hover. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background: var(--color-jade);
+  transition: width 0.2s ease-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}

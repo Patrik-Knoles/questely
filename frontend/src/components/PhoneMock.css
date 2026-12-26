@@ -1,0 +1,35 @@
+/* The iPhone from the software page's device rig (WorkAndMobileSections.css,
+   .iph + .pui), standalone. There the phone is 13% of the rig and sizes in
+   rig cqw; here the phone is its own container, so every cqw value is the
+   original x 1/0.13. Same frame image, screen insets and UI. */
+.pm{position:relative;width:100%;container-type:inline-size;filter:drop-shadow(0 18px 20px rgba(0,0,0,.22));
+    --forest:#04342C;--jade:#128561;--stone:#F1EFE8;--charcoal:#2F2C25;--muted:#6E7A75;--line:#E6EAE8;
+    font-family:var(--font-inter),'Inter',sans-serif;line-height:normal}
+.pm *{margin:0;padding:0;box-sizing:border-box}
+.pm .frame{position:relative;z-index:2;display:block;width:100%;height:auto;pointer-events:none}
+.pm .scr{position:absolute;z-index:1;overflow:hidden;background:#fff;left:4.370%;top:1.750%;width:91.517%;height:96.500%;border-radius:12.308cqw}
+.pm .pui{width:100%;height:100%;background:#fff;position:relative}
+.pm .stat{display:flex;justify-content:space-between;align-items:center;padding:5.385cqw 8.462cqw 0;font-size:4.615cqw;font-weight:600;color:var(--charcoal)}
+.pm .stat u{width:8.462cqw;height:4.231cqw;border:.615cqw solid var(--charcoal);border-radius:1.154cqw;display:block}
+.pm .pad{padding:9.231cqw 7.308cqw 0}
+.pm .pad small{font-size:4.462cqw;color:var(--muted)}
+.pm .pad h4{font-family:var(--font-plus-jakarta),'Plus Jakarta Sans',sans-serif;font-size:8.308cqw;font-weight:700;letter-spacing:normal;color:var(--forest);margin-top:1.154cqw}
+.pm .card{border:1px solid var(--line);border-radius:5.385cqw;padding:4.231cqw 5cqw;margin-top:4.231cqw}
+.pm .card.on{background:var(--forest);border-color:transparent}
+.pm .card b{display:block;font-size:5.385cqw;color:var(--charcoal)}
+.pm .card.on b{color:#fff}
+.pm .card span{display:block;font-size:4.462cqw;color:var(--muted);margin-top:1.154cqw}
+.pm .card.on span{color:#9FC9BB}
+.pm .bar{height:2.462cqw;border-radius:1.231cqw;background:var(--stone);margin-top:3.077cqw;overflow:hidden}
+.pm .bar i{display:block;height:100%;background:var(--jade)}
+.pm .card.on .bar{background:rgba(255,255,255,.2)}
+.pm .card.on .bar i{background:#5DCAA5}
+.pm .tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:4.231cqw 0 6.923cqw;border-top:1px solid var(--line);background:#fff}
+.pm .tabs span{display:block;width:8.5cqw;height:8.5cqw;color:#9AA7A2}
+.pm .tabs span svg{display:block;width:100%;height:100%}
+.pm .tabs span.on{color:var(--jade)}
+/* Logo-concept rows: mark tile beside the title/meta. */
+.pm .card .row{display:flex;align-items:center;gap:4.231cqw}
+.pm .card .mk{display:block;flex:0 0 13cqw;width:13cqw;height:13cqw;margin:0;border-radius:3.077cqw;background:#fff;padding:1.538cqw}
+.pm .card .mk svg{display:block;width:100%;height:100%}
+.pm .card .txt{display:block;min-width:0;margin:0;font-size:inherit;color:inherit}

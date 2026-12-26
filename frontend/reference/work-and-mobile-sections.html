@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questely — Work</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--forest:#04342C;--fblack:#06231D;--jade:#128561;--mint:#DAF9F2;--stone:#F1EFE8;
+        --charcoal:#2F2C25;--muted:#6E7A75;--line:#E6EAE8;--ease:cubic-bezier(.22,1,.36,1);
+        --display:'Plus Jakarta Sans',sans-serif;--body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace}
+  body{background:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased}
+
+  .sect{padding:100px 24px 116px}
+  .head{max-width:760px;margin:0 auto 52px;text-align:center}
+  .eyebrow{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.26em;
+           text-transform:uppercase;color:var(--jade)}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,52px);line-height:1.06;
+     letter-spacing:-.032em;color:var(--forest);margin-top:16px;text-wrap:balance}
+  .lede{font-size:17.5px;line-height:1.62;color:var(--muted);margin-top:18px}
+  .shell{max-width:1280px;margin:0 auto}
+
+  /* SECTION 1: marquee */
+  .viewport{position:relative;height:620px;overflow:hidden;background:transparent;
+            display:flex;align-items:center;justify-content:center}
+  .stage{width:1720px;height:1720px;flex-shrink:0;transform:scale(1);
+         -webkit-mask-image:linear-gradient(135deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+                 mask-image:linear-gradient(135deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+  @media(max-width:1023px){.stage{transform:scale(.75)}}
+  @media(max-width:639px){.stage{transform:scale(.5)}.viewport{height:440px}}
+  .blur-edge{position:absolute;inset:0;z-index:5;pointer-events:none;
+             backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+             -webkit-mask-image:linear-gradient(135deg,#000 0%,#000 10%,transparent 32%,transparent 68%,#000 90%,#000 100%);
+                     mask-image:linear-gradient(135deg,#000 0%,#000 10%,transparent 32%,transparent 68%,#000 90%,#000 100%)}
+  .plane{position:relative;top:384px;right:50%;width:100%;height:100%;
+         transform-origin:top left;transform-style:preserve-3d;
+         transform:rotateX(55deg) rotateY(0deg) rotateZ(-45deg);
+         display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .col{position:relative;display:flex;flex-direction:column;gap:32px}
+  .col.down{animation:down 10s ease-in-out infinite alternate}
+  .col.up  {animation:up   15s ease-in-out infinite alternate}
+  @keyframes down{to{transform:translateY(100px)}}
+  @keyframes up  {to{transform:translateY(-100px)}}
+  .cell{position:relative}
+  .cell img{display:block;width:100%;height:auto;aspect-ratio:970/700;border-radius:10px;
+            box-shadow:0 0 0 1px rgba(4,52,44,.06);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .cell img:hover{transform:translateY(-10px);box-shadow:0 0 0 1px rgba(4,52,44,.06),0 30px 60px -20px rgba(4,52,44,.35)}
+  .hline,.vline{position:absolute;z-index:3;pointer-events:none}
+  .hline{top:-16px;left:-10px;width:calc(100% + 20px);height:1px;
+         background:linear-gradient(to right,rgba(4,52,44,.22) 50%,transparent 0) 0 0/5px 1px;
+         -webkit-mask:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
+                 mask:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+  .vline{left:-16px;top:-40px;width:1px;height:calc(100% + 80px);
+         background:linear-gradient(to bottom,rgba(4,52,44,.22) 50%,transparent 0) 0 0/1px 5px;
+         -webkit-mask:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
+                 mask:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent)}
+
+  /* SECTION 2: device family */
+  #mobile{border-top:1px solid rgba(4,52,44,.08)}
+
+  .rig{position:relative;max-width:1240px;margin:0 auto;
+       aspect-ratio:1200/520;container-type:inline-size}
+
+  .dev{position:absolute}
+  .dev img.frame{position:relative;z-index:2;display:block;width:100%;height:auto;pointer-events:none}
+  .dev .scr{position:absolute;z-index:1;overflow:hidden;background:#fff}
+  .dev .scr .shot{position:absolute;inset:0;z-index:2;width:100%;height:100%;
+                  object-fit:cover;object-position:top center}
+
+  .mbp {left:0;   bottom:6%; width:50%; z-index:1; filter:drop-shadow(0 2.2cqw 2.4cqw rgba(4,52,44,.2))}
+  .ipad{left:44%; bottom:6%; width:27%; z-index:2; filter:drop-shadow(0 2.2cqw 2.4cqw rgba(4,52,44,.22))}
+  .duo {left:68%; bottom:6%; width:19%; z-index:3; filter:drop-shadow(0 2.2cqw 2.4cqw rgba(4,52,44,.24))}
+  .iph {left:84%; bottom:6%; width:13%; z-index:4; filter:drop-shadow(0 2.2cqw 2.4cqw rgba(4,52,44,.28))}
+
+  .mbp  .scr{left:9.750%;top:4.508%;width:80.500%;height:82.377%}
+  .ipad .scr{left:5.190%;top:3.875%;width:89.446%;height:92.500%;border-radius:.8cqw}
+  .iph  .scr{left:4.370%;top:1.750%;width:91.517%;height:96.500%;border-radius:1.6cqw}
+  .duo  .scr{left:5.410%;top:2.875%;width:90.925%;height:94.875%;border-radius:1.1cqw}
+
+  .ui{width:100%;height:100%;display:flex;background:#fff}
+  .ui .sb{background:var(--stone);border-right:1px solid var(--line);
+          padding:1cqw .75cqw;flex:0 0 28%}
+  .ui .sb .b{display:flex;align-items:center;gap:.5cqw;background:#fff;border:1px solid var(--line);
+             border-radius:.6cqw;padding:.5cqw .6cqw;margin-bottom:.8cqw}
+  .ui .sb .b i{width:1.1cqw;height:1.1cqw;border-radius:.3cqw;background:var(--forest);flex:0 0 1.1cqw}
+  .ui .sb .b span{font-family:var(--display);font-weight:700;color:var(--forest)}
+  .ui .sb a{display:flex;align-items:center;gap:.55cqw;padding:.45cqw .55cqw;
+            border-radius:.5cqw;color:var(--charcoal)}
+  .ui .sb a i{width:.9cqw;height:.9cqw;border-radius:.25cqw;background:#C6D2CD;flex:0 0 .9cqw}
+  .ui .sb a em{font-style:normal;margin-left:auto;color:var(--muted)}
+  .ui .sb a.on{background:var(--forest);color:#fff}
+  .ui .sb a.on i{background:var(--jade)}
+  .ui .sb a.on em{color:#9FC9BB}
+  .ui .main{flex:1;padding:1.05cqw}
+  .ui .main h4{font-family:var(--display);color:var(--forest);margin-bottom:.7cqw}
+  .ui .card{border:1px solid var(--line);border-radius:.7cqw;padding:.6cqw .7cqw;margin-bottom:.55cqw}
+  .ui .card.on{background:var(--forest);border-color:transparent}
+  .ui .card b{display:block;color:var(--charcoal)}
+  .ui .card.on b{color:#fff}
+  .ui .card span{display:block;color:var(--muted);margin-top:.15cqw}
+  .ui .card.on span{color:#9FC9BB}
+  .ui .bar{height:.4cqw;border-radius:.2cqw;background:var(--stone);margin-top:.45cqw;overflow:hidden}
+  .ui .bar i{display:block;height:100%;background:var(--jade)}
+  .ui .card.on .bar{background:rgba(255,255,255,.2)}
+  .ui .card.on .bar i{background:#5DCAA5}
+
+  .mbp  .ui{font-size:.72cqw}
+  .mbp  .ui .sb .b span{font-size:.76cqw}
+  .mbp  .ui .main h4{font-size:1.15cqw}
+  .mbp  .ui .card b{font-size:.82cqw}
+  .mbp  .ui .card span{font-size:.66cqw}
+
+  .ipad .ui{font-size:.62cqw}
+  .ipad .ui .sb{display:none}
+  .ipad .ui .main{padding:.9cqw}
+  .ipad .ui .main h4{font-size:1cqw}
+  .ipad .ui .card b{font-size:.74cqw}
+  .ipad .ui .card span{font-size:.6cqw}
+
+  .pui{width:100%;height:100%;background:#fff;position:relative}
+  .pui .stat{display:flex;justify-content:space-between;align-items:center;
+             padding:.7cqw 1.1cqw 0;font-size:.6cqw;font-weight:600;color:var(--charcoal)}
+  .pui .stat u{width:1.1cqw;height:.55cqw;border:.08cqw solid var(--charcoal);
+               border-radius:.15cqw;display:block}
+  .pui .pad{padding:1.2cqw .95cqw 0}
+  .pui .pad small{font-size:.58cqw;color:var(--muted)}
+  .pui .pad h4{font-family:var(--display);font-size:1.08cqw;color:var(--forest);margin-top:.15cqw}
+  .pui .card{border:1px solid var(--line);border-radius:.7cqw;padding:.55cqw .65cqw;margin-top:.55cqw}
+  .pui .card.on{background:var(--forest);border-color:transparent}
+  .pui .card b{display:block;font-size:.7cqw;color:var(--charcoal)}
+  .pui .card.on b{color:#fff}
+  .pui .card span{display:block;font-size:.58cqw;color:var(--muted);margin-top:.15cqw}
+  .pui .card.on span{color:#9FC9BB}
+  .pui .bar{height:.32cqw;border-radius:.16cqw;background:var(--stone);margin-top:.4cqw;overflow:hidden}
+  .pui .bar i{display:block;height:100%;background:var(--jade)}
+  .pui .card.on .bar{background:rgba(255,255,255,.2)}
+  .pui .card.on .bar i{background:#5DCAA5}
+  .pui .tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;
+             padding:.55cqw 0 .9cqw;border-top:1px solid var(--line);background:#fff}
+  .pui .tabs span{width:.95cqw;height:.95cqw;border-radius:.3cqw;background:#C6D2CD}
+  .pui .tabs span.on{background:var(--jade)}
+
+  .points{max-width:1100px;margin:52px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .pt{border:1px solid rgba(4,52,44,.1);border-radius:16px;padding:22px}
+  .pt b{display:block;font-family:var(--display);font-weight:700;font-size:16px;color:var(--forest)}
+  .pt span{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+
+  @media(max-width:1080px){
+    .app{grid-template-columns:200px 1fr}
+    .detail{display:none}
+  }
+  @media(max-width:860px){
+    .points{grid-template-columns:1fr 1fr}
+    .app{grid-template-columns:1fr;height:520px}
+    .side{display:none}
+    .phone{width:248px;top:36px}
+    .screen{height:520px}
+  }
+  @media(prefers-reduced-motion:reduce){.col{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ SECTION 1 ══════════ -->
+<section class="sect" id="work">
+  <div class="head">
+    <p class="eyebrow">Selected work</p>
+    <h2>Built, branded and kept running.</h2>
+    <p class="lede">Storefronts, dashboards, booking systems and the back office behind them. A look at what comes out of the studio.</p>
+  </div>
+  <div class="shell">
+    <div class="viewport">
+      <div class="stage">
+        <div class="plane">
+        <div class="col down">
+          <span class="vline"></span>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile01.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile02.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile03.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile04.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile05.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile06.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile07.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile08.svg" alt="Queste work sample" width="970" height="700"></div>
+        </div>
+        <div class="col up">
+          <span class="vline"></span>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile09.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile10.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile11.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile12.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile13.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile14.svg" alt="Queste work sample" width="970" height="700"></div>
+        </div>
+        <div class="col down">
+          <span class="vline"></span>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile15.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile16.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile17.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile18.svg" alt="Queste work sample" width="970" height="700"></div>
+        </div>
+        <div class="col up">
+          <span class="vline"></span>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile19.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile20.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile21.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile22.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile23.svg" alt="Queste work sample" width="970" height="700"></div>
+          <div class="cell"><span class="hline"></span><img src="marquee/tile24.svg" alt="Queste work sample" width="970" height="700"></div>
+        </div>
+        </div>
+      </div>
+      <div class="blur-edge" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SECTION 2 ══════════ -->
+<section class="sect" id="mobile">
+  <div class="head">
+    <p class="eyebrow">Mobile Application Development</p>
+    <h2>One codebase. Both stores.</h2>
+    <p class="lede">One product, every screen your customers reach for. Built once with React Native and Expo, so the laptop, the tablet and the phone never drift apart.</p>
+  </div>
+
+  <div class="rig">
+    <div class="dev ipad">
+      <div class="scr">
+          <img class="shot" src="screens/ipad.png" alt="Queste on iPad"
+               onerror="this.remove()">
+          <div class="ui">
+            <aside class="sb">
+              <div class="b"><i></i><span>Lumina Retail</span></div>
+              <a class="on"><i></i>Projects<em>4</em></a>
+              <a><i></i>Tasks<em>18</em></a>
+              <a><i></i>Invoices<em>3</em></a>
+              <a><i></i>Files<em>62</em></a>
+              <a><i></i>Team<em>7</em></a>
+              <a><i></i>Reports<em></em></a>
+            </aside>
+            <div class="main">
+              <h4>Projects</h4>
+              <div class="card on"><b>Lumina mobile app</b><span>Milestone 3 of 5 · in review</span><div class="bar"><i style="width:62%"></i></div></div>
+              <div class="card"><b>Store website refresh</b><span>Delivered · 12 September</span><div class="bar"><i style="width:100%"></i></div></div>
+              <div class="card"><b>Invoice automation</b><span>Sprint · week 2 of 4</span><div class="bar"><i style="width:48%"></i></div></div>
+              <div class="card"><b>Care Plan</b><span>Priority · renews 12 Oct</span><div class="bar"><i style="width:84%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      <img class="frame" src="devices/ipad-frame.png" alt="">
+    </div>
+
+    <div class="dev mbp">
+      <div class="scr">
+          <img class="shot" src="screens/macbook.png" alt="Queste on MacBook Pro"
+               onerror="this.remove()">
+          <div class="ui">
+            <aside class="sb">
+              <div class="b"><i></i><span>Lumina Retail</span></div>
+              <a class="on"><i></i>Projects<em>4</em></a>
+              <a><i></i>Tasks<em>18</em></a>
+              <a><i></i>Invoices<em>3</em></a>
+              <a><i></i>Files<em>62</em></a>
+              <a><i></i>Team<em>7</em></a>
+              <a><i></i>Reports<em></em></a>
+            </aside>
+            <div class="main">
+              <h4>Projects</h4>
+              <div class="card on"><b>Lumina mobile app</b><span>Milestone 3 of 5 · in review</span><div class="bar"><i style="width:62%"></i></div></div>
+              <div class="card"><b>Store website refresh</b><span>Delivered · 12 September</span><div class="bar"><i style="width:100%"></i></div></div>
+              <div class="card"><b>Invoice automation</b><span>Sprint · week 2 of 4</span><div class="bar"><i style="width:48%"></i></div></div>
+              <div class="card"><b>Care Plan</b><span>Priority · renews 12 Oct</span><div class="bar"><i style="width:84%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      <img class="frame" src="devices/macbook-frame.png" alt="">
+    </div>
+
+    <div class="dev duo">
+      <div class="scr">
+          <img class="shot" src="screens/duo.png" alt="Queste on a folding iPhone"
+               onerror="this.remove()">
+          <div class="pui">
+            <div class="stat"><span>9:41</span><u></u></div>
+            <div class="pad"><small>Lumina Retail</small><h4>Projects</h4><div class="card"><b>Lumina mobile app</b><span>Milestone 3 of 5 · in review</span><div class="bar"><i style="width:62%"></i></div></div><div class="card on"><b>Store website refresh</b><span>Delivered · 12 September</span><div class="bar"><i style="width:100%"></i></div></div><div class="card"><b>Invoice automation</b><span>Sprint · week 2 of 4</span><div class="bar"><i style="width:48%"></i></div></div><div class="card"><b>Care Plan</b><span>Priority · renews 12 Oct</span><div class="bar"><i style="width:84%"></i></div></div></div>
+            <div class="tabs"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div>
+          </div>
+        </div>
+      <img class="frame" src="devices/duo-frame.png" alt="">
+    </div>
+
+    <div class="dev iph">
+      <div class="scr">
+          <img class="shot" src="screens/iphone.png" alt="Queste on iPhone"
+               onerror="this.remove()">
+          <div class="pui">
+            <div class="stat"><span>9:41</span><u></u></div>
+            <div class="pad"><small>Lumina Retail</small><h4>Projects</h4><div class="card on"><b>Lumina mobile app</b><span>Milestone 3 of 5 · in review</span><div class="bar"><i style="width:62%"></i></div></div><div class="card"><b>Store website refresh</b><span>Delivered · 12 September</span><div class="bar"><i style="width:100%"></i></div></div><div class="card"><b>Invoice automation</b><span>Sprint · week 2 of 4</span><div class="bar"><i style="width:48%"></i></div></div><div class="card"><b>Care Plan</b><span>Priority · renews 12 Oct</span><div class="bar"><i style="width:84%"></i></div></div></div>
+            <div class="tabs"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div>
+          </div>
+        </div>
+      <img class="frame" src="devices/iphone-frame.png" alt="">
+    </div>
+  </div>
+
+  <div class="points">
+    <div class="pt"><b>Offline first</b><span>Queues actions and syncs when the signal returns.</span></div>
+    <div class="pt"><b>Payments built in</b><span>Paystack, Flutterwave, cards, transfer and USSD.</span></div>
+    <div class="pt"><b>Push that works</b><span>Notifications, deep links and device permissions.</span></div>
+    <div class="pt"><b>Your accounts</b><span>Store submission handled, listings stay in your name.</span></div>
+  </div>
+</section>
+
+</body>
+</html>
